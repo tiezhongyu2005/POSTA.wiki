@@ -80,23 +80,23 @@ Step 5: set <img src="https://latex.codecogs.com/gif.latex? k = k + 1 " />, if <
 STA has found a variety of applications, like image segmentation, wind power prediction, energy consumption in the alumina evaporation process, resolution of overlapping linear sweep voltammetric peaks, PID controller design, feature selection, system modeling, and dynamic optimization and it is shown that STA is comparable to most existing global optimization methods.
 
 <strong>  References </strong> <Br/>
-[1] X.J., Zhou; C.H., Yang; W.H., Gui (2012). "State transition algorithm". Journal of Industrial and Management Optimization. 8 (4): 1039–1056.
-[2] X.J., Zhou; C.H., Yang; W.H., Gui (2019). "A statistical study on parameter selection of operators in continuous state transition algorithm". IEEE Transactions on Cybernetics. 49 (10): 3722--3730.
-[3] X.J., Zhou; C.H., Yang; W.H., Gui (2014). "Nonlinear system identification and control using state transition algorithm". Applied Mathematics and Computation. 226: 169–179.
-[4] X. J., Zhou; D.Y., Gao; A.R., Simpson (2016). "Optimal design of water distribution networks by discrete state transition algorithm". Engineering Optimization. 48 (4): 603–628.
-[5] X. J., Zhou; D.Y., Gao; C.H., Yang; W.H., Gui (2016). "Discrete state transition algorithm for unconstrained integer optimization problems". Neurocomputing. 173: 864–874.
-[6] Friedland, Bernard (2005). Control System Design: An Introduction to State-Space Methods. Dover. ISBN 0-486-44278-0.
-[7] J., Han; C.H., Yang; X.J., Zhou; W.H., Gui (2017). "A new multi-threshold image segmentation approach using state transition algorithm". Applied Mathematical Modelling. 44: 588--601.
-[8] C., Wang; H.L., Zhang; W.H., Fan; X.C., Fan (2016). "A new wind power prediction method based on chaotic theory and Bernstein Neural Network". Energy. 117: 259–271.
-[9] C., Wang; H.L., Zhang; P., Ma (2020). "Wind power forecasting based on singular spectrum analysis and a new hybrid Laguerre neural network". Applied Energy. 259: 114–139.
-[10]  Y.L., Wang; H.M., He; X.J., Zhou; C.H., Yang; Y.F., Xie. "Optimization of both operating costs and energy efficiency in the alumina evaporation process by a multi-objective state transition algorithm". Canadian Journal of Chemical Engineering. 94: 53–65.
-[11] G.W., Wang; C.H., Yang; H.Q., Zhu; Y.G., Li; X.W., Peng; W.H., Gui. "State-transition-algorithm-based resolution for overlapping linear sweep voltammetric peaks with high signal ratio". Chemometrics and Intelligent Laboratory Systems. 151: 61–70.
-[12] F.X., Zhang; C.H., Yang; X.J., Zhou; W.H., Gui (2018). "Fractional-order PID controller tuning using continuous state transition algorithm". Neural Computing and Applications. 29 (10): 795–804.
-[13] F.X., Zhang; C.H., Yang; X.J., Zhou; W.H., Gui (2019). "Optimal setting and control strategy for industrial process based on discrete-time fractional-order PID". IEEE Access. 7: 47747–47761.
-[14] Z.K., Huang; C.H., Yang; X.J., Zhou; T.W., Huang (2018). "A hybrid feature selection method based on binary state transition algorithm and relieff". IEEE Journal of Biomedical and Health Informatics. 23 (5): 1888–1898.
-[15] Y., Xie; S., Wei; X., Wang; S., Xie; C., Yang (2016). "A new prediction model based on the leaching rate kinetics in the alumina digestion process". Hydrometallurgy. 164: 7–14.
-[16] J.P., Liu; C.R., Jiang; J.Z., He; Z.H., Tang; Y.F., Xie (2020). "STA-APSNFIS: STA-optimized adaptive pre-sparse neuro-fuzzy inference system for online soft sensor modeling". IEEE Access. 8: 7255–7263.
-[17] X.J., Zhou; M., Huang; T.W., Huang; C.H., Yang; W.H., Gui (2020). "Dynamic optimization for copper removal process with continuous production constraints". IEEE Transactions on Industrial Informatics. 16: 104870–104883.
+[1] X.J., Zhou; C.H., Yang; W.H., Gui (2012). "State transition algorithm". Journal of Industrial and Management Optimization. 8 (4): 1039–1056. <Br/>
+[2] X.J., Zhou; C.H., Yang; W.H., Gui (2019). "A statistical study on parameter selection of operators in continuous state transition algorithm". IEEE Transactions on Cybernetics. 49 (10): 3722--3730. <Br/>
+[3] X.J., Zhou; C.H., Yang; W.H., Gui (2014). "Nonlinear system identification and control using state transition algorithm". Applied Mathematics and Computation. 226: 169–179. <Br/>
+[4] X. J., Zhou; D.Y., Gao; A.R., Simpson (2016). "Optimal design of water distribution networks by discrete state transition algorithm". Engineering Optimization. 48 (4): 603–628. <Br/>
+[5] X. J., Zhou; D.Y., Gao; C.H., Yang; W.H., Gui (2016). "Discrete state transition algorithm for unconstrained integer optimization problems". Neurocomputing. 173: 864–874. <Br/>
+[6] Friedland, Bernard (2005). Control System Design: An Introduction to State-Space Methods. Dover. ISBN 0-486-44278-0. <Br/>
+[7] J., Han; C.H., Yang; X.J., Zhou; W.H., Gui (2017). "A new multi-threshold image segmentation approach using state transition algorithm". Applied Mathematical Modelling. 44: 588--601. <Br/>
+[8] C., Wang; H.L., Zhang; W.H., Fan; X.C., Fan (2016). "A new wind power prediction method based on chaotic theory and Bernstein Neural Network". Energy. 117: 259–271. <Br/>
+[9] C., Wang; H.L., Zhang; P., Ma (2020). "Wind power forecasting based on singular spectrum analysis and a new hybrid Laguerre neural network". Applied Energy. 259: 114–139. <Br/>
+[10]  Y.L., Wang; H.M., He; X.J., Zhou; C.H., Yang; Y.F., Xie. "Optimization of both operating costs and energy efficiency in the alumina evaporation process by a multi-objective state transition algorithm". Canadian Journal of Chemical Engineering. 94: 53–65. <Br/>
+[11] G.W., Wang; C.H., Yang; H.Q., Zhu; Y.G., Li; X.W., Peng; W.H., Gui. "State-transition-algorithm-based resolution for overlapping linear sweep voltammetric peaks with high signal ratio". Chemometrics and Intelligent Laboratory Systems. 151: 61–70. <Br/>
+[12] F.X., Zhang; C.H., Yang; X.J., Zhou; W.H., Gui (2018). "Fractional-order PID controller tuning using continuous state transition algorithm". Neural Computing and Applications. 29 (10): 795–804. <Br/>
+[13] F.X., Zhang; C.H., Yang; X.J., Zhou; W.H., Gui (2019). "Optimal setting and control strategy for industrial process based on discrete-time fractional-order PID". IEEE Access. 7: 47747–47761. <Br/>
+[14] Z.K., Huang; C.H., Yang; X.J., Zhou; T.W., Huang (2018). "A hybrid feature selection method based on binary state transition algorithm and relieff". IEEE Journal of Biomedical and Health Informatics. 23 (5): 1888–1898. <Br/>
+[15] Y., Xie; S., Wei; X., Wang; S., Xie; C., Yang (2016). "A new prediction model based on the leaching rate kinetics in the alumina digestion process". Hydrometallurgy. 164: 7–14. <Br/>
+[16] J.P., Liu; C.R., Jiang; J.Z., He; Z.H., Tang; Y.F., Xie (2020). "STA-APSNFIS: STA-optimized adaptive pre-sparse neuro-fuzzy inference system for online soft sensor modeling". IEEE Access. 8: 7255–7263. <Br/>
+[17] X.J., Zhou; M., Huang; T.W., Huang; C.H., Yang; W.H., Gui (2020). "Dynamic optimization for copper removal process with continuous production constraints". IEEE Transactions on Industrial Informatics. 16: 104870–104883. <Br/>
 
 <strong> External links </strong> <Br/>
 * http://www.mathworks.com/matlabcentral/fileexchange/52498-state-transition-algorithm
