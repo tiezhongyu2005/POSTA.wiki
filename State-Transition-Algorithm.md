@@ -7,9 +7,9 @@ State transition algorithm <ref name=Zhou2012State/><ref name=Zhou2019statistica
 where:<Br/>
 <img src="https://latex.codecogs.com/gif.latex? \mathbf{x}_k " />   stands for a current state, corresponding to a solution to an optimization problem;<Br/>
 <img src="https://latex.codecogs.com/gif.latex? \mathbf{u}_k " />  is a function of <img src="https://latex.codecogs.com/gif.latex? \mathbf{x}_{k}  " />  and historical states; <Br/>
-: <math> \mathbf{y}_k </math> is the fitness value at <math> \mathbf{x}_{k} </math>;  
-: <math> \mathbf{A}_k, \mathbf{B}_k </math> are state transformation matrices, which can be considered as execution operators; 
-:  <math> f(\cdot) </math> is the objective function or evaluation function. 
+<img src="https://latex.codecogs.com/gif.latex? \mathbf{y}_k " />  is the fitness value at <img src="https://latex.codecogs.com/gif.latex? \mathbf{x}_{k} " /> <Br/>
+<img src="https://latex.codecogs.com/gif.latex? \mathbf{A}_k, \mathbf{B}_k " />  are state transformation matrices, which can be considered as execution operators;  <Br/>
+<img src="https://latex.codecogs.com/gif.latex?  f(\cdot) " /> is the objective function or evaluation function. <Br/>
 As a stochastic global optimization method, STA has the following properties:
 * globality, STA has the ability to search the whole space;
 * optimality, STA can guarantee to find an optimal solution; 
