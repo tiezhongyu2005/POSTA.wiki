@@ -60,84 +60,29 @@ With the state transformation operators, sampling technique and update strategy,
 
 Step 1: Initiate a random solution <img src="https://latex.codecogs.com/gif.latex? Best " /> and set <img src="https://latex.codecogs.com/gif.latex? \alpha = \alpha_{\max} = 1, \alpha_{\min} = 10^{-4}, \beta = 1, \gamma = 1, \delta = 1, fc = 2, k = 0; " />
 
-Step 2: Generate <img src="https://latex.codecogs.com/gif.latex? SE " /> samples based on incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> using '''Expansion Transformation''', and then update the incumbent <img src="https://latex.codecogs.com/gif.latex? Best " />  using greedy criterion incorporating <img src="https://latex.codecogs.com/gif.latex? SE " /> samples and incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> . Let us denote <img src="https://latex.codecogs.com/gif.latex? newBest " /> the best solution in <img src="https://latex.codecogs.com/gif.latex? SE " /> samples, if <img src="https://latex.codecogs.com/gif.latex? f(newBest) < f(Best) " />, then perform the '''Translation Transformation''' similarly to update the incumbent <math> Best </math>;
+Step 2: Generate <img src="https://latex.codecogs.com/gif.latex? SE " /> samples based on incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> using 'Expansion Transformation', and then update the incumbent <img src="https://latex.codecogs.com/gif.latex? Best " />  using greedy criterion incorporating <img src="https://latex.codecogs.com/gif.latex? SE " /> samples and incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> . Let us denote <img src="https://latex.codecogs.com/gif.latex? newBest " /> the best solution in <img src="https://latex.codecogs.com/gif.latex? SE " /> samples, if <img src="https://latex.codecogs.com/gif.latex? f(newBest) < f(Best) " />, then perform the 'Translation Transformation' similarly to update the incumbent <math> Best </math>;
 
-Step 3: Generate <img src="https://latex.codecogs.com/gif.latex? SE " /> samples based on incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> using '''Rotation Transformation''', and then update the incumbent <math> Best </math>  using greedy criterion incorporating <img src="https://latex.codecogs.com/gif.latex? SE " /> samples and incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> . If <img src="https://latex.codecogs.com/gif.latex? f(newBest) < f(Best) " />, then perform the '''Translation Transformation''' similarly to update the incumbent <img src="https://latex.codecogs.com/gif.latex? Best " />;
+Step 3: Generate <img src="https://latex.codecogs.com/gif.latex? SE " /> samples based on incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> using 'Rotation Transformation', and then update the incumbent <img src="https://latex.codecogs.com/gif.latex? Best " />  using greedy criterion incorporating <img src="https://latex.codecogs.com/gif.latex? SE " /> samples and incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> . If <img src="https://latex.codecogs.com/gif.latex? f(newBest) < f(Best) " />, then perform the 'Translation Transformation' similarly to update the incumbent <img src="https://latex.codecogs.com/gif.latex? Best " />;
 
-Step 4: Generate <img src="https://latex.codecogs.com/gif.latex? SE " /> samples based on incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> using '''Axesion Transformation''', and then update the incumbent <math> Best " />  using greedy criterion incorporating <img src="https://latex.codecogs.com/gif.latex? SE " /> samples and incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> . If <img src="https://latex.codecogs.com/gif.latex? f(newBest) < f(Best) " />, then perform the '''Translation Transformation''' similarly to update the incumbent <img src="https://latex.codecogs.com/gif.latex? Best " />;
+Step 4: Generate <img src="https://latex.codecogs.com/gif.latex? SE " /> samples based on incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> using 'Axesion Transformation', and then update the incumbent <math> Best " />  using greedy criterion incorporating <img src="https://latex.codecogs.com/gif.latex? SE " /> samples and incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> . If <img src="https://latex.codecogs.com/gif.latex? f(newBest) < f(Best) " />, then perform the 'Translation Transformation' similarly to update the incumbent <img src="https://latex.codecogs.com/gif.latex? Best " />;
 
 Step 5: set <img src="https://latex.codecogs.com/gif.latex? k = k + 1 " />, if <img src="https://latex.codecogs.com/gif.latex? \alpha < \alpha_{\min} " />, set  <img src="https://latex.codecogs.com/gif.latex? \alpha = \alpha_{\max} " />, else set  <img src="https://latex.codecogs.com/gif.latex? \alpha = \alpha /fc " />, and return to Step 2 until the maximum of iterations is met.
 
-=== Philosophy behind the continuous STA ===
-* The '''expansion transformation''' contributes to the globality since it has the functionality to search the whole space; 
-*  The '''rotation transformation''' benefits the optimality since when <math> \alpha </math> is sufficiently small, the incumbent best solution becomes a local optimal solution;
-* The update strategy based on '''greedy criterion''' contributes to the convergence, that is to say, the sequence <math> \{f(\text{Best}_k)_{k=1}^\infty \}</math> is convergent due to <math> f(\text{Best}_{k+1}) \leq f(\text{Best}_k) </math> and the [[monotone convergence theorem]];
-* The '''sampling technique''' (it can avoid complete enumeration) and the '''alternate use''' of state transformation operators help to reduce computational complexity;
-* The parameters like <math> \alpha, \beta, \gamma, \delta </math> can be adjusted to control the search space.
+<strong>   Philosophy behind the continuous </strong> <Br/>
+* The 'expansion transformation' contributes to the globality since it has the functionality to search the whole space; 
+*  The 'rotation transformation' benefits the optimality since when <img src="https://latex.codecogs.com/gif.latex? \alpha " /> is sufficiently small, the incumbent best solution becomes a local optimal solution;
+* The update strategy based on 'greedy criterion' contributes to the convergence, that is to say, the sequence <img src="https://latex.codecogs.com/gif.latex? \{f(\text{Best}_k)_{k=1}^\infty \} " /> is convergent due to <img src="https://latex.codecogs.com/gif.latex? f(\text{Best}_{k+1}) \leq f(\text{Best}_k) " /> and the monotone convergence theorem;
+* The 'sampling technique' (it can avoid complete enumeration) and the 'alternate use' of state transformation operators help to reduce computational complexity;
+* The parameters like <img src="https://latex.codecogs.com/gif.latex? \alpha, \beta, \gamma, \delta " /> can be adjusted to control the search space.
 
-==Applications of STA==
+<strong>   Applications of STA </strong> <Br/>
 
 STA has found a variety of applications, like image segmentation,<ref name=Han2017new/> 
 wind power prediction,<ref name=Wang2016new/> <ref name=Wang2020wind/> energy consumption in the alumina evaporation process,<ref name=Wang2016Optimization/> resolution of overlapping linear
 sweep voltammetric peaks,<ref name = Wang2016State/> PID controller design,<ref name = Zhang2018fractional/><ref name = Zhang2019optimal/> feature selection,<ref name = Huang2018hybrid/>, system modeling,<ref name = Xie2016new/> <ref name=Liu2020sta/> and dynamic optimization <ref name = zhou2019dynamic/>and it is shown that STA is comparable to most existing global optimization methods.
 
-==References==
-{{Reflist|refs=
+<strong>  References </strong> <Br/>
 
-<ref name=Zhou2012State>
-{{cite journal|last1=X.J.|first1=Zhou|last2=C.H.|first2=Yang|last3=W.H.|first3=Gui|title=State transition algorithm|journal=Journal of Industrial and Management Optimization|date=2012|volume=8|issue=4|pages=1039–1056}}</ref>
-
-<ref name=Zhou2019statistical>
-{{cite journal|last1=X.J.|first1=Zhou|last2=C.H.|first2=Yang|last3=W.H.|first3=Gui|title=A statistical study on parameter selection of operators in continuous state transition algorithm|journal=IEEE Transactions on Cybernetics|date=2019|volume=49|issue=10|pages=3722--3730}}</ref>
-
-<ref name=Zhou2014Nonlinear>
-{{cite journal|last=X.J.|first=Zhou|last2=C.H.|first2=Yang|last3=W.H.|first3=Gui|title=Nonlinear system identification and control using state transition algorithm|journal=Applied Mathematics and Computation|date=2014|volume=226|pages=169–179}}</ref>
-
-<ref name=Zhou2016Optimal>
-{{cite journal|last1=X. J.|first1=Zhou|last2=D.Y.|first2=Gao|last3=A.R.|first3=Simpson|title=Optimal design of water distribution networks by discrete state transition algorithm|journal=Engineering Optimization|date=2016|volume=48|issue=4|pages=603–628}}</ref>
-
-<ref name=Zhou2016Discrete>
-{{cite journal|last1=X. J.|first1=Zhou|last2 = D.Y.|first2=Gao|last3=C.H.|first3=Yang|last4=W.H.|first4=Gui|title=Discrete state transition algorithm for unconstrained integer optimization problems|journal=Neurocomputing|date=2016|volume=173|pages=864–874}}</ref>
-
-<ref name=Friedland2005Control>
-{{cite book|last1=Friedland |first1=Bernard |year=2005| title=Control System Design: An Introduction to State-Space Methods |publisher=Dover |isbn=0-486-44278-0}}</ref>
-
-<ref name=Han2017new>
-{{cite journal|last1=J.|first1=Han|last2=C.H.|first2=Yang|last3=X.J.|first3=Zhou|last4=W.H.|first4=Gui|title=A new multi-threshold image segmentation approach using state transition algorithm|journal=Applied Mathematical Modelling|date=2017|volume=44|pages=588--601}}</ref>
-
-<ref name=Wang2016new>
-{{cite journal|last1=C.|first1=Wang|last2=H.L.|first2=Zhang|last3=W.H.|first3=Fan|last4=X.C.|first4=Fan|title=A new wind power prediction method based on chaotic theory and Bernstein Neural Network|journal=Energy|date=2016|volume=117|pages=259 - 271}}</ref>
-
-<ref name=Wang2020wind>
-{{cite journal|last1=C.|first1=Wang|last2=H.L.|first2=Zhang|last3=P.|first3=Ma|title=Wind power forecasting based on singular spectrum analysis and a new hybrid Laguerre neural network|journal=Applied Energy|date=2020|volume=259|pages=114 - 139}}</ref>
-
-
-<ref name=Wang2016Optimization>
-{{cite journal|last1=Y.L.|first1=Wang|last2=H.M.|first2=He|last3=X.J.|first3=Zhou|last4=C.H.|first4=Yang|last5=Y.F.|first5=Xie|title=Optimization of both operating costs and energy efficiency in the alumina evaporation process by a multi-objective state transition algorithm|journal=Canadian Journal of Chemical Engineering|volume=94|pages=53–65}}</ref>
-
-<ref name = Wang2016State>
-{{cite journal|last1=G.W.|first1=Wang|last2=C.H.|first2=Yang|last3=H.Q.|first3=Zhu|last4=Y.G.|first4=Li|last5=X.W.|first5=Peng|last6=W.H.|first6=Gui|title=State-transition-algorithm-based resolution for overlapping linear sweep voltammetric peaks with high signal ratio|journal=Chemometrics and Intelligent Laboratory Systems|volume=151|pages=61–70}}</ref>
-
-<ref name=Zhang2018fractional>
-{{cite journal|last1=F.X.|first1=Zhang|last2=C.H.|first2=Yang|last3=X.J.|first3=Zhou|last4=W.H.|first4=Gui|title=Fractional-order PID controller tuning using continuous state transition algorithm|journal=Neural Computing and Applications|date=2018|volume=29|number=10|pages=795 - 804}}</ref>
-
-
-<ref name=Zhang2019optimal>
-{{cite journal|last1=F.X.|first1=Zhang|last2=C.H.|first2=Yang|last3=X.J.|first3=Zhou|last4=W.H.|first4=Gui|title=Optimal setting and control strategy for industrial process based on discrete-time fractional-order PID|journal=IEEE Access|date=2019|volume=7|pages=47747 - 47761}}</ref>
-
-<ref name=Huang2018hybrid>
-{{cite journal|last1=Z.K.|first1=Huang|last2=C.H.|first2=Yang|last3=X.J.|first3=Zhou|last4=T.W.|first4=Huang|title=A hybrid feature selection method based on binary state transition algorithm and relieff|journal=IEEE Journal of Biomedical and Health Informatics|date=2018|volume=23|number=5|pages=1888 - 1898}}</ref>
-
-
-<ref name = Xie2016new>
-{{cite journal|last1=Y.|first1=Xie|last2=S.|first2=Wei|last3=X.|first3=Wang|last4=S.|first4=Xie|last5=C.|first5=Yang|title=A new prediction model based on the leaching rate kinetics in the alumina digestion process|journal=Hydrometallurgy|date=2016|volume=164|pages=7–14}}</ref>
-
-<ref name = Liu2020sta>
-{{cite journal|last1=J.P.|first1=Liu|last2=C.R.|first2=Jiang|last3=J.Z.|first3=He|last4=Z.H.|first4=Tang|last5=Y.F.|first5=Xie|title=STA-APSNFIS: STA-optimized adaptive pre-sparse neuro-fuzzy inference system for online soft sensor modeling|journal=IEEE Access|date=2020|volume=8|pages=7255 - 7263}}</ref>
-
-<ref name = zhou2019dynamic>
-{{cite journal|last1=X.J.|first1=Zhou|last2=M.|first2=Huang|last3=T.W.|first3=Huang|last4=C.H.|first4=Yang|last5=W.H.|first5=Gui|title=Dynamic optimization for copper removal process with continuous production constraints|journal=IEEE Transactions on Industrial Informatics|date=2020|volume=16|pages=104870 - 104883}}}</ref>
-}}
 
 ==External links==
 * [http://www.mathworks.com/matlabcentral/fileexchange/52498-state-transition-algorithm A Matlab Toolbox for Continuous STA]
