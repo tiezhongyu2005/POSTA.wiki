@@ -17,54 +17,56 @@ As a stochastic global optimization method, STA has the following properties:
 * rapidity, inherent advantages existing in STA to reduce the computational complexity;
 * controllability, STA can control the search space flexibly.
 
-== Continuous state transition algorithm (CSTA) ==
-In continuous STA, <math> \mathbf{x}_k \in \mathbb{R}^n  </math> is a continuous variable, and four special state transformation operators are designed to generate new candidate solutions.
+<strong> Continuous state transition algorithm (CSTA) </strong> <Br/>
 
-=== State transformation operators ===
-(1) Rotation transformation (RT)
-: <math> \mathbf{x}_{k+1} = \mathbf{x}_k + \alpha \frac{1}{n\|\mathbf{x}_k\|_2} R_r \mathbf{x}_k </math>
-where <math> \alpha </math> is a positive constant, called the rotation factor, <math> R_r \in \mathbb{R}^{n \times n} </math> is a random matrix with its entries being uniformly distributed random variables defined on the interval [-1,1], and <math> \|\cdot\| </math> is the 2-norm of a vector. 
-The rotation transformation has the functionality to search in a hypersphere with maximal radius <math> \alpha </math> , that is to say, <math> \|\mathbf{x}_{k+1} - \mathbf{x}_{k}\|_2 \leq \alpha </math>.
+In continuous STA, <img src="https://latex.codecogs.com/gif.latex? \mathbf{x}_k \in \mathbb{R}^n " />  is a continuous variable, and four special state transformation operators are designed to generate new candidate solutions.
 
-(2) Translation transformation (TT)
-: <math> \mathbf{x}_{k+1} = \mathbf{x}_k + \beta R_t \frac{\mathbf{x}_k - \mathbf{x}_{k-1}}{\|\mathbf{x}_k - \mathbf{x}_{k-1}\|_2} </math>
-where <math> \beta </math> is a positive constant, called the translation factor, and <math> R_t \in  \mathbb{R} </math>
-is a uniformly distributed random variable defined on the interval [0,1]. The translation transformation has the functionality to search along a line from <math> \mathbf{x}_{k-1} </math> to <math> \mathbf{x}_k </math> at the starting point <math> \mathbf{x}_k </math> with maximal length <math> \beta </math>.
+<strong>  State transformation operators  </strong> <Br/>
 
-(3) Expansion transformation (ET)
-: <math> \mathbf{x}_{k+1} = \mathbf{x}_k + \gamma R_e \mathbf{x}_k </math>
-where <math> \gamma </math> is a positive constant, called the expansion factor, and <math> R_e \in \mathbb{R}^{n \times n} </math> is a random diagonal matrix with its entries obeying the Gaussian distribution. The expansion transformation has the functionality to expand the entries in  <math> \mathbf{x}_k </math> to the range of <math> [-\infty, +\infty] </math>, searching in the whole space.
+(1) Rotation transformation (RT) <Br/>
+<img src="https://latex.codecogs.com/gif.latex? \mathbf{x}_{k+1} = \mathbf{x}_k + \alpha \frac{1}{n\|\mathbf{x}_k\|_2} R_r \mathbf{x}_k " /> <Br/>
+where <img src="https://latex.codecogs.com/gif.latex? \alpha  " />  is a positive constant, called the rotation factor, <img src="https://latex.codecogs.com/gif.latex? R_r \in \mathbb{R}^{n \times n} " /> is a random matrix with its entries being uniformly distributed random variables defined on the interval [-1,1], and <img src="https://latex.codecogs.com/gif.latex? \|\cdot\| " /> is the 2-norm of a vector. 
+The rotation transformation has the functionality to search in a hypersphere with maximal radius <img src="https://latex.codecogs.com/gif.latex? \alpha " /> , that is to say, <img src="https://latex.codecogs.com/gif.latex? \|\mathbf{x}_{k+1} - \mathbf{x}_{k}\|_2 \leq \alpha " />.
 
-(4) Axesion transformation (AT)
-: <math> \mathbf{x}_{k+1} = \mathbf{x}_k + \delta R_a \mathbf{x}_k </math>
-where <math> \delta </math> is a positive constant, called the axesion factor, and <math> R_a \in \mathbb{R}^{n \times n} </math> is a random diagonal matrix with its entries obeying the Gaussian distribution and with only one random position having nonzero value. The axesion transformation aims to search along the axes.
+(2) Translation transformation (TT) <Br/>
+<img src="https://latex.codecogs.com/gif.latex? \mathbf{x}_{k+1} = \mathbf{x}_k + \beta R_t \frac{\mathbf{x}_k - \mathbf{x}_{k-1}}{\|\mathbf{x}_k - \mathbf{x}_{k-1}\|_2} " /> <Br/>
+where <img src="https://latex.codecogs.com/gif.latex? \beta " /> is a positive constant, called the translation factor, and <img src="https://latex.codecogs.com/gif.latex?  R_t \in  \mathbb{R} " />
+is a uniformly distributed random variable defined on the interval [0,1]. The translation transformation has the functionality to search along a line from <img src="https://latex.codecogs.com/gif.latex? \mathbf{x}_{k-1} " /> to <img src="https://latex.codecogs.com/gif.latex? \mathbf{x}_k " /> at the starting point <img src="https://latex.codecogs.com/gif.latex? \mathbf{x}_k " />  with maximal length <img src="https://latex.codecogs.com/gif.latex? \beta " />.
 
-=== Regular neighbourhood and sampling ===
-For a given solution <math> \mathbf{x}_k </math>, a candidate solution <math> \mathbf{x}_{k+1} </math> is generated by using one time of the aforementioned state transformation operators. Since the state transition matrix in each state transformation is random, the generated candidate solution is not unique. Based on a given point, it is not difficult to imagine that a '''regular neighbourhood''' will be automatically formed when using certain state transformation operators.
+(3) Expansion transformation (ET) <Br/>
+<img src="https://latex.codecogs.com/gif.latex? \mathbf{x}_{k+1} = \mathbf{x}_k + \gamma R_e \mathbf{x}_k " /> <Br/>
+where <img src="https://latex.codecogs.com/gif.latex? \gamma " /> is a positive constant, called the expansion factor, and <img src="https://latex.codecogs.com/gif.latex? R_e \in \mathbb{R}^{n \times n} " /> is a random diagonal matrix with its entries obeying the Gaussian distribution. The expansion transformation has the functionality to expand the entries in  <img src="https://latex.codecogs.com/gif.latex? \mathbf{x}_k " /> to the range of <img src="https://latex.codecogs.com/gif.latex? [-\infty, +\infty] " />, searching in the whole space.
 
-Since the entries in state transition matrix obey certain stochastic distribution, for any given solution, the new candidate becomes a random vector and its corresponding solution (the value of a random vector) can be regarded as a '''sample'''. Considering that any two random state transition matrices in each state transformation operator are independent,
-several times of state transformation (called the degree of search enforcement, <math> SE </math> for short) based on the given solution are performed for certain state transformation operator, yielding <math> SE </math> samples.
+(4) Axesion transformation (AT) <Br/>
+<img src="https://latex.codecogs.com/gif.latex? \mathbf{x}_{k+1} = \mathbf{x}_k + \delta R_a \mathbf{x}_k " /> <Br/>
+where <img src="https://latex.codecogs.com/gif.latex? \delta " /> is a positive constant, called the axesion factor, and <img src="https://latex.codecogs.com/gif.latex? R_a \in \mathbb{R}^{n \times n} " /> is a random diagonal matrix with its entries obeying the Gaussian distribution and with only one random position having nonzero value. The axesion transformation aims to search along the axes.
 
-=== An update strategy ===
-As mentioned above, based on the incumbent best solution, a total number of ''SE'' candidate solutions are sampled. A new best solution is selected from the candidate set by virtue of the evaluation function, denoted as <math> newBest </math>. 
-Then, an update strategy based on '''greedy criterion''' is used to update the incumbent best solution:
+<strong>  Regular neighbourhood and sampling </strong> <Br/>
+For a given solution <img src="https://latex.codecogs.com/gif.latex? \mathbf{x}_k " />, a candidate solution <img src="https://latex.codecogs.com/gif.latex? \mathbf{x}_{k+1} " /> is generated by using one time of the aforementioned state transformation operators. Since the state transition matrix in each state transformation is random, the generated candidate solution is not unique. Based on a given point, it is not difficult to imagine that a 'regular neighbourhood' will be automatically formed when using certain state transformation operators.
 
-: <math> \text{Best} = \text{newBest} </math>, if <math> f(\text{newBest}) < f(\text{Best}), </math>
+Since the entries in state transition matrix obey certain stochastic distribution, for any given solution, the new candidate becomes a random vector and its corresponding solution (the value of a random vector) can be regarded as a 'sample'. Considering that any two random state transition matrices in each state transformation operator are independent,
+several times of state transformation (called the degree of search enforcement, <img src="https://latex.codecogs.com/gif.latex? SE " /> for short) based on the given solution are performed for certain state transformation operator, yielding  <img src="https://latex.codecogs.com/gif.latex? SE " /> samples.
 
-: <math> \text{Best} = \text{Best} </math> , otherwise
+<strong>  An update strategy </strong> <Br/>
+As mentioned above, based on the incumbent best solution, a total number of 'SE' candidate solutions are sampled. A new best solution is selected from the candidate set by virtue of the evaluation function, denoted as <img src="https://latex.codecogs.com/gif.latex? newBest " />. 
+Then, an update strategy based on 'greedy criterion' is used to update the incumbent best solution:
 
-=== Algorithm procedure of the basic continuous STA ===
+<img src="https://latex.codecogs.com/gif.latex? \text{Best} = \text{newBest} " />, if <img src="https://latex.codecogs.com/gif.latex? f(\text{newBest}) < f(\text{Best}), " />
+
+<img src="https://latex.codecogs.com/gif.latex? \text{Best} = \text{Best} " /> , otherwise
+
+<strong>  Algorithm procedure of the basic continuous STA </strong> <Br/>
 With the state transformation operators, sampling technique and update strategy, the basic continuous STA can be described as follows:
 
-Step 1: Initiate a random solution <math> Best </math> and set <math> \alpha = \alpha_{\max} = 1, \alpha_{\min} = 10^{-4}, </math> <math> \beta = 1, \gamma = 1, \delta = 1, fc = 2, k = 0; </math>
+Step 1: Initiate a random solution <img src="https://latex.codecogs.com/gif.latex? Best " /> and set <img src="https://latex.codecogs.com/gif.latex? \alpha = \alpha_{\max} = 1, \alpha_{\min} = 10^{-4}, \beta = 1, \gamma = 1, \delta = 1, fc = 2, k = 0; " />
 
-Step 2: Generate <math> SE </math> samples based on incumbent <math> Best </math> using '''Expansion Transformation''', and then update the incumbent <math> Best </math>  using greedy criterion incorporating <math> SE </math> samples and incumbent <math> Best </math> . Let us denote <math> newBest </math> the best solution in <math> SE </math> samples, if <math> f(newBest) < f(Best) </math>, then perform the '''Translation Transformation''' similarly to update the incumbent <math> Best </math>;
+Step 2: Generate <img src="https://latex.codecogs.com/gif.latex? SE " /> samples based on incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> using '''Expansion Transformation''', and then update the incumbent <img src="https://latex.codecogs.com/gif.latex? Best " />  using greedy criterion incorporating <img src="https://latex.codecogs.com/gif.latex? SE " /> samples and incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> . Let us denote <img src="https://latex.codecogs.com/gif.latex? newBest " /> the best solution in <img src="https://latex.codecogs.com/gif.latex? SE " /> samples, if <img src="https://latex.codecogs.com/gif.latex? f(newBest) < f(Best) " />, then perform the '''Translation Transformation''' similarly to update the incumbent <math> Best </math>;
 
-Step 3: Generate <math> SE </math> samples based on incumbent <math> Best </math> using '''Rotation Transformation''', and then update the incumbent <math> Best </math>  using greedy criterion incorporating <math> SE </math> samples and incumbent <math> Best </math> . If <math> f(newBest) < f(Best) </math>, then perform the '''Translation Transformation''' similarly to update the incumbent <math> Best </math>;
+Step 3: Generate <img src="https://latex.codecogs.com/gif.latex? SE " /> samples based on incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> using '''Rotation Transformation''', and then update the incumbent <math> Best </math>  using greedy criterion incorporating <img src="https://latex.codecogs.com/gif.latex? SE " /> samples and incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> . If <img src="https://latex.codecogs.com/gif.latex? f(newBest) < f(Best) " />, then perform the '''Translation Transformation''' similarly to update the incumbent <img src="https://latex.codecogs.com/gif.latex? Best " />;
 
-Step 4: Generate <math> SE </math> samples based on incumbent <math> Best </math> using '''Axesion Transformation''', and then update the incumbent <math> Best </math>  using greedy criterion incorporating <math> SE </math> samples and incumbent <math> Best </math> . If <math> f(newBest) < f(Best) </math>, then perform the '''Translation Transformation''' similarly to update the incumbent <math> Best </math>;
+Step 4: Generate <img src="https://latex.codecogs.com/gif.latex? SE " /> samples based on incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> using '''Axesion Transformation''', and then update the incumbent <math> Best " />  using greedy criterion incorporating <img src="https://latex.codecogs.com/gif.latex? SE " /> samples and incumbent <img src="https://latex.codecogs.com/gif.latex? Best " /> . If <img src="https://latex.codecogs.com/gif.latex? f(newBest) < f(Best) " />, then perform the '''Translation Transformation''' similarly to update the incumbent <img src="https://latex.codecogs.com/gif.latex? Best " />;
 
-Step 5: set <math> k = k + 1 </math>, if <math> \alpha < \alpha_{\min} </math>, set  <math> \alpha = \alpha_{\max} </math>, else set  <math> \alpha = \alpha /fc </math>, and return to Step 2 until the maximum of iterations is met.
+Step 5: set <img src="https://latex.codecogs.com/gif.latex? k = k + 1 " />, if <img src="https://latex.codecogs.com/gif.latex? \alpha < \alpha_{\min} " />, set  <img src="https://latex.codecogs.com/gif.latex? \alpha = \alpha_{\max} " />, else set  <img src="https://latex.codecogs.com/gif.latex? \alpha = \alpha /fc " />, and return to Step 2 until the maximum of iterations is met.
 
 === Philosophy behind the continuous STA ===
 * The '''expansion transformation''' contributes to the globality since it has the functionality to search the whole space; 
